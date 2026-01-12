@@ -1,0 +1,129 @@
+--------------------------------------------------
+-- HARDCORE V4 REMAKE LOADER
+-- made by smile and tuffmu
+--------------------------------------------------
+
+-- LOAD HARDCORE V4 GỐC
+pcall(function()
+	loadstring(game:HttpGet(
+		"https://raw.githubusercontent.com/datdoors/Hardcorev4remaka.main/refs/heads/main/Hardcorev4"
+	))()
+end)
+
+--------------------------------------------------
+-- CAPTION DOORS STYLE
+--------------------------------------------------
+task.spawn(function()
+	local caption = require(
+		game.Players.LocalPlayer.PlayerGui.MainUI
+		.Initiator.Main_Game
+	).caption
+
+	caption("hardcore v4 remake successfully loaded", true)
+end)
+
+--------------------------------------------------
+-- DOOR CHECK
+--------------------------------------------------
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LatestRoom = ReplicatedStorage.GameData.LatestRoom
+
+local said1, said2 = false, false
+
+LatestRoom.Changed:Connect(function(room)
+	if room == 1 and not said1 then
+		said1 = true
+		local caption = require(
+			game.Players.LocalPlayer.PlayerGui.MainUI
+			.Initiator.Main_Game
+		).caption
+		caption("made by smile and tuffmu", true)
+	end
+
+	if room == 2 and not said2 then
+		said2 = true
+		local caption = require(
+			game.Players.LocalPlayer.PlayerGui.MainUI
+			.Initiator.Main_Game
+		).caption
+		caption("good luck!", true)
+	end
+end)
+
+--------------------------------------------------
+-- ENTITY NGOÀI (KHÔNG SPAWN CỬA 0)
+--------------------------------------------------
+local entityLoaded = false
+local EntityURLs = {
+	"https://raw.githubusercontent.com/trungdepth-dot/Entity-greed/refs/heads/main/Greed-update",
+	"https://raw.githubusercontent.com/vct0721/Doors-Stuff/refs/heads/main/Entities/Shocker",
+	"https://raw.githubusercontent.com/Junbbinopro/Munci-entity/refs/heads/main/Munci-20",
+	"https://pastefy.app/ofutwkjb/raw",
+	"https://raw.githubusercontent.com/talales/Nhankg/refs/heads/main/fragmented%20v5"
+}
+
+LatestRoom.Changed:Connect(function(room)
+	if room >= 3 and not entityLoaded then
+		entityLoaded = true
+		for _,url in ipairs(EntityURLs) do
+			task.spawn(function()
+				task.wait(math.random(3,6))
+				pcall(function()
+					loadstring(game:HttpGet(url))()
+				end)
+			end)
+		end
+	end
+end)
+
+--------------------------------------------------
+-- A-60 (SCRIPT BẠN GỬI – ĐÃ FIX)
+--------------------------------------------------
+local A60spawned = false
+
+LatestRoom.Changed:Connect(function(room)
+	if room >= math.random(5,20) and not A60spawned then
+		A60spawned = true
+
+		task.delay(math.random(4,8), function()
+			getgenv().death = false
+
+			local Creator = loadstring(game:HttpGet(
+				"https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors%20Entity%20Spawner/Source.lua"
+			))()
+
+			local entity = Creator.createEntity({
+				Model = "12119475693",
+				Speed = 260,
+				DelayTime = 0,
+				HeightOffset = 0,
+				CanKill = false,
+				BreakLights = false,
+				FlickerLights = {true,1.4},
+				Cycles = {Min=1,Max=4,WaitTime=2},
+				CamShake = {true,{35,20,0.1,1},60},
+				Jumpscare = {
+					true,{
+						Image1="rbxassetid://11395251069",
+						Image2="rbxassetid://11395251069",
+						Shake=true,
+						Sound1={10483790459,{Volume=0.5}},
+						Sound2={10483837590,{Volume=0.5}},
+						Flashing={true,Color3.fromRGB(255,0,4)}
+					}
+				},
+				CustomDialog={
+					"You died to A-60...",
+					"When you hear it's static, hide immediately.",
+					"If you do not, you are pretty much dead."
+				}
+			})
+
+			entity.Debug.OnDeath = function()
+				getgenv().death = true
+			end
+
+			Creator.runEntity(entity)
+		end)
+	end
+end)
